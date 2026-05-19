@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Implementando MFE com React e Single SPA</title>
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https: http://localhost:*; script-src 'unsafe-inline' 'unsafe-eval' https: http://localhost:*; connect-src https: http://localhost:* ws://localhost:*; style-src 'unsafe-inline' https:; object-src 'none';"
+  />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "single-spa": "https://cdn.jsdelivr.net/npm/single-spa@6.0.3/lib/es2015/esm/single-spa.min.js",
+      "react": "https://esm.sh/react@18.2.0",
+      "react-dom": "https://esm.sh/react-dom@18.2.0",
+      "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+
+      "@mc/root-config": "http://localhost:9000/mc-root-config.js",
+      "@mc/react-single": "http://localhost:8500/mc-react-single.js",
+      "@mc/react-multiples": "http://localhost:8080/mc-react-multiples.js",
+      "@mc/react-parcel": "http://localhost:8081/mc-react-parcel.js",
+      "@mc/react-route": "http://localhost:8080/mc-react-route.js",
+      "@mc/utils": "http://localhost:8600/mc-utils.js",
+      "@mc/lazy": "http://localhost:8082/mc-lazy.js",
+      "@mc/react-header": "http://localhost:8700/mc-react-header.js"
+      
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+
+  <main></main>
+
+  <script type="module">
+    import("@mc/root-config");
+  </script>
+</body>
+</html>
